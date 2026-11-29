@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 use Composer\Autoload;
 use ShipMonk\ComposerDependencyAnalyser;
+use ShipMonk\ComposerDependencyAnalyser\Config\ErrorType;
 
 $rootPath = dirname(__DIR__, 2);
 
@@ -26,6 +27,11 @@ $configuration
     ->addPathsToExclude([
         $rootPath.'/Tests/CGL',
     ])
+    // The image extensions are optional drivers (see "suggest"), so they cannot be required.
+    // Which of them are loaded, and with that which classes are known, depends on the machine.
+    ->ignoreErrorsOnExtensions(['ext-exif', 'ext-gd', 'ext-imagick'], [ErrorType::SHADOW_DEPENDENCY])
+    ->ignoreUnknownClasses(['Gmagick', 'GmagickDraw', 'Imagick', 'ImagickDraw', 'ImagickPixel'])
+    ->disableReportingUnmatchedIgnores()
 ;
 
 return $configuration;
