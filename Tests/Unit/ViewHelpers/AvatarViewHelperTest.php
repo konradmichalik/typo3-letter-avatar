@@ -81,7 +81,7 @@ final class AvatarViewHelperTest extends TestCase
     public function renderThrowsExceptionWhenNeitherNameNorInitialsProvided(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionCode(1204028706);
+        $this->expectExceptionCode(1764700301);
 
         $this->viewHelper->setArguments(['name' => '', 'initials' => '']);
 
