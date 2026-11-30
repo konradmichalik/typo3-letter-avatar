@@ -36,7 +36,7 @@ abstract class AbstractRenderingTestCase extends TestCase
     /**
      * @return array<string, array{Shape}>
      */
-    public static function shapeProvider(): array
+    final public static function shapeProvider(): array
     {
         return [
             'circle' => [Shape::CIRCLE],
@@ -45,7 +45,7 @@ abstract class AbstractRenderingTestCase extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('shapeProvider')]
-    public function testLetterIsCentered(Shape $shape): void
+    final public function testLetterIsCentered(Shape $shape): void
     {
         $avatar = $this->createAvatar($shape);
         $canvas = $avatar->generate();
