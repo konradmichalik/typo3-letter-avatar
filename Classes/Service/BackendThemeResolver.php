@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace KonradMichalik\Typo3LetterAvatar\Service;
 
+use JsonException;
 use KonradMichalik\Typo3LetterAvatar\Configuration;
 
 use function is_array;
@@ -71,7 +72,11 @@ class BackendThemeResolver
         // v14.2+ stores user settings as JSON in be_users.user_settings
         $userSettings = $backendUser['user_settings'] ?? null;
         if (is_string($userSettings) && '' !== $userSettings) {
-            $decoded = json_decode($userSettings, true);
+            try {
+                $decoded = json_decode($userSettings, true, 512, \JSON_THROW_ON_ERROR);
+            } catch (JsonException) {
+                $decoded = null;
+            }
             if (is_array($decoded)) {
                 return $decoded;
             }
