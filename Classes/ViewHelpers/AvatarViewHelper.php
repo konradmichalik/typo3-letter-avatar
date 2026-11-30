@@ -110,7 +110,7 @@ class AvatarViewHelper extends AbstractViewHelper
     public function render(): string
     {
         if (($this->arguments['name'] ?? '') === '' && ($this->arguments['initials'] ?? '') === '') {
-            throw new InvalidArgumentException('Either name or initials must be provided', 1204028706);
+            throw new InvalidArgumentException('Either name or initials must be provided', 1764700301);
         }
 
         // Omit unresolved (null) values so the Avatar constructor defaults apply.
