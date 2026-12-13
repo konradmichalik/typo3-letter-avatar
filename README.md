@@ -19,22 +19,21 @@ This TYPO3 extension generates colorful backend user avatars using name initials
 ![user-list.jpg](docs/images/user-list.jpg)
 
 > [!NOTE]
-> TYPO3's default backend shows the same silhouette for every user without an uploaded avatar — making large user lists hard to scan. This extension generates a colored letter avatar per user automatically: no uploads, no external services, deterministic colors per name.
+> TYPO3's default backend shows the same silhouette for every user without an uploaded avatar, which makes large user lists hard to scan. This extension generates a colored letter avatar per user automatically: no uploads, no external services, by default the same background color for the same initials.
 
 ## ✨ Features
 
-* Generates out-of-the-box colorful avatars for backend users
-* Easily customizable and flexible configuration
-* Provides different predefined color modes and themes
-* Supports frontend user avatars with an additional viewhelper
-
+- [Letter avatars for backend users](docs/usage.md#give-backend-users-an-avatar), generated automatically
+- [Color modes and themes](docs/configuration.md#colormode), including avatars that follow the [backend theme](docs/configuration.md#backend-theme-color-mode) in TYPO3 v14
+- [Fluid ViewHelper](docs/usage.md#show-an-avatar-in-a-fluid-template) for frontend user avatars
+- [PSR-14 event](docs/extending.md) to change avatars per backend user
 
 ## 🔥 Installation
 
 ### Requirements
 
-* TYPO3 13.4 LTS or 14.x
-* PHP 8.2, 8.3, 8.4, or 8.5
+- TYPO3 13.4 LTS or 14.x
+- PHP 8.2, 8.3, 8.4, or 8.5
 
 ### Compatibility
 
@@ -67,25 +66,17 @@ Set up the extension after the installation:
 vendor/bin/typo3 extension:setup --extension=typo3_letter_avatar
 ```
 
-The extension will automatically generate avatars for all existing backend users.
+Every backend user without an uploaded image then shows a letter avatar, generated the first time it is shown.
 
-## 🧰 Configuration
+## 📚 Documentation
 
-See [Configuration Documentation](docs/configuration.md) for detailed setup instructions including:
-
-* Extension settings configuration
-* Custom themes and color modes
-* Code-based configuration examples
-
-## ⚡ Usage
-
-See [Usage Documentation](docs/usage.md) for comprehensive usage examples including:
-
-* Backend user avatars (automatic)
-* Programmatic avatar generation
-* Fluid ViewHelper usage
-* Console commands
-* Event listener customization
+| Chapter | What's inside |
+| --- | --- |
+| [Usage](docs/usage.md) | Avatars for backend users, in PHP and in Fluid, removing generated avatars |
+| [Configuration](docs/configuration.md) | Color mode, theme, font and the settings in code |
+| [Reference](docs/reference.md) | The `avatar:clear` command and the `letter:avatar` ViewHelper |
+| [Extending](docs/extending.md) | Change the avatar of a backend user through the PSR-14 event |
+| [Migration](docs/migration.md) | Upgrade from v1 to v2 |
 
 ## 🧑‍💻 Contributing
 
@@ -97,8 +88,6 @@ This project is highly inspired by similar open source projects like [avatar](ht
 
 The fonts used in the extension are licensed under [SIL Open Font License](https://openfontlicense.org/) and [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 
-
 ## ⭐ License
 
-This project is licensed
-under [GNU General Public License 2.0 (or later)](LICENSE.md).
+This project is licensed under [GNU General Public License 2.0 (or later)](LICENSE.md).

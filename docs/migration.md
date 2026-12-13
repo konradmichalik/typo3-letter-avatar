@@ -37,4 +37,4 @@ If your project subclasses or directly references internal classes (under `Konra
 
 ### Maintenance window for v1.x
 
-The `1.x` branch receives security fixes only. Active maintenance is committed to TYPO3 v13 and v14 with PHP 8.2 to 8.6 (the v2 supported set).
+The `1.x` branch receives security fixes only. Active maintenance is committed to TYPO3 v13 and v14 with PHP 8.2 to 8.5 (the v2 supported set).
