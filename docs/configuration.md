@@ -54,7 +54,7 @@ $GLOBALS['TYPO3_CONF_VARS']['EXTCONF']['typo3_letter_avatar']['configuration']['
 > [!NOTE]  
 > New in version 2.1. Requires TYPO3 v14 or later.
 
-![Avatar colors switching with the backend user's theme selection](Images/backend-theme.gif)
+![Avatar colors switching with the backend user's theme selection](images/backend-theme.gif)
 
 With color mode **BACKEND_THEME**, all avatars in the backend follow the theme you picked under *Admin Tools → User Settings → Backend appearance*. Switch between `modern`, `fresh` and `classic` and every rendered avatar updates accordingly — keeping the UI visually consistent.
 

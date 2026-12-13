@@ -6,7 +6,7 @@
 
 - Package: `konradmichalik/typo3-letter-avatar`, namespace `KonradMichalik\Typo3LetterAvatar` (PSR-4, `Classes/`)
 - v2.x: TYPO3 13.4 and 14.x, PHP 8.2 to 8.5, Symfony Console `^7.0 || ^8.0`, Fluid `^4.2 || ^5.0`
-- The legacy v1.x line (TYPO3 11.5, 12.4, 13.4, PHP 8.1 to 8.4) is described in `Documentation/Migration-v1-v2.md`
+- The legacy v1.x line (TYPO3 11.5, 12.4, 13.4, PHP 8.1 to 8.4) is described in `docs/migration.md`
 
 ## Structure
 
@@ -19,7 +19,7 @@
 - `Tests/Unit/` PHPUnit tests, mirror `Classes/`
 - `Tests/CGL/` separate Composer project with code style, static analysis and migration tooling. Its `composer.lock` is committed and updated by Renovate, so tool releases only reach CI through a Renovate PR
 - `Tests/Acceptance/Fixtures/` backend user fixtures, imported by `ddev install`
-- `Documentation/` Markdown docs (Configuration, Usage, Migration)
+- `docs/` Markdown docs (usage, configuration, reference, extending, migration)
 - `.ddev/` DDEV setup and commands to install TYPO3 13 and 14 test instances
 
 ## Architecture

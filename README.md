@@ -16,7 +16,7 @@
 
 This TYPO3 extension generates colorful backend user avatars using name initials letter.
 
-![user-list.jpg](Documentation/Images/user-list.jpg)
+![user-list.jpg](docs/images/user-list.jpg)
 
 > [!NOTE]
 > TYPO3's default backend shows the same silhouette for every user without an uploaded avatar — making large user lists hard to scan. This extension generates a colored letter avatar per user automatically: no uploads, no external services, deterministic colors per name.
@@ -71,7 +71,7 @@ The extension will automatically generate avatars for all existing backend users
 
 ## 🧰 Configuration
 
-See [Configuration Documentation](Documentation/Configuration.md) for detailed setup instructions including:
+See [Configuration Documentation](docs/configuration.md) for detailed setup instructions including:
 
 * Extension settings configuration
 * Custom themes and color modes
@@ -79,7 +79,7 @@ See [Configuration Documentation](Documentation/Configuration.md) for detailed s
 
 ## ⚡ Usage
 
-See [Usage Documentation](Documentation/Usage.md) for comprehensive usage examples including:
+See [Usage Documentation](docs/usage.md) for comprehensive usage examples including:
 
 * Backend user avatars (automatic)
 * Programmatic avatar generation
