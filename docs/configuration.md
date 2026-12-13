@@ -1,72 +1,85 @@
 # Configuration
 
-> **Note:** Examples below apply to TYPO3 v13.4 LTS and v14.x. For v11/v12 compatibility, use the 1.x line of this extension.
+Every setting of the extension: three extension settings in the backend, everything else in PHP.
 
-## Extension Configuration
+Examples apply to TYPO3 v13.4 LTS and v14. For v11 and v12, use the 1.x line of this extension.
 
-Configure the extension via `Admin Tools > Settings > Extension Configuration > typo3_letter_avatar`:
+| Setting | Where | Default |
+| --- | --- | --- |
+| [`colorMode`](#colormode) | Extension configuration | `stringify` |
+| [`theme`](#theme) | Extension configuration | `colorful` |
+| [`fontPath`](#fontpath) | Extension configuration | OpenSans Bold |
+| [Size, shape, format and more](#code-configuration) | `$GLOBALS['TYPO3_CONF_VARS']` | See the table there |
 
-### Color Mode
-- **STRINGIFY**: Random color based on name
-- **RANDOM**: Randomly selected colors from predefined list
-- **THEME**: Predefined color theme
-- **BACKEND_THEME** *(v14+)*: All rendered avatars follow the currently logged-in backend user's theme preference (`modern` / `fresh` / `classic`). Only effective inside the TYPO3 backend; falls back to the global `theme` setting outside of it.
-- **PAIRS**: Randomly selected color pairs
-- **CUSTOM**: Custom colors (code configuration only)
+The extension settings live in Admin Tools › Settings › Extension Configuration › `typo3_letter_avatar`. A value set in [code](#code-configuration) overrides the extension setting with the same name.
 
-### Theme
-Select color theme when using "Theme" mode. Available themes defined in `ext_localconf.php`.
+## `colorMode`
 
-### Font
-Choose from various included font types for avatar generation.
+How the avatar colors are chosen.
 
-> **Character coverage:** Not every bundled font supports the full set of Latin diacritics. Display fonts (`Norwester`, `Chewy`) ship with a Basic Latin glyph set only — names containing characters such as `É`, `Ł`, `Ä`, `Ø`, `Č`, etc. will render with empty letters. For backends with international users, prefer `OpenSans-Bold.ttf` or `NotoSans-Bold.ttf`, which cover most European Latin diacritics.
+| Value | Colors |
+| --- | --- |
+| `stringify` | Background derived from the initials, so the same initials always get the same background; text color picked at random from a list |
+| `random` | Picked at random from a predefined list |
+| `theme` | Picked from the [`theme`](#theme) |
+| `backend_theme` | Follow the backend theme of the logged-in user, TYPO3 v14 and later. See [Backend theme color mode](#backend-theme-color-mode) |
+| `pairs` | Picked at random from predefined foreground and background pairs |
+| `custom` | Fixed colors from `foregroundColor` and `backgroundColor`. Only in code, the ViewHelper or an [event listener](extending.md) |
 
-## Custom Configuration
+## `theme`
 
-Override default configuration in your extension:
+The color collection used by `colorMode = theme`: `grayscale-light`, `grayscale-dark`, `colorful`, `pastel` or `typo3`. Themes are defined in [`ext_localconf.php`](../ext_localconf.php); add your own [in code](#add-a-theme).
+
+## `fontPath`
+
+The font the initials are drawn with, chosen from the bundled fonts: Chewy, Courier Prime, JosefinSans, Norwester, NotoSans, OpenSans, RobotoSlab and SpaceMono.
+
+> [!NOTE]
+> Display fonts (`Norwester`, `Chewy`) only cover Basic Latin: names with characters such as `É`, `Ł`, `Ä`, `Ø` or `Č` render with empty letters. For backends with international users, prefer `OpenSans-Bold.ttf` or `NotoSans-Bold.ttf`, which cover most European Latin diacritics.
+
+## Code configuration
+
+All other settings live in `$GLOBALS['TYPO3_CONF_VARS']['EXTCONF']['typo3_letter_avatar']['configuration']`. Set them in the `ext_localconf.php` of your site package:
 
 ```php
-// Add custom theme
+$GLOBALS['TYPO3_CONF_VARS']['EXTCONF']['typo3_letter_avatar']['configuration']['shape']
+    = \KonradMichalik\Typo3LetterAvatar\Enum\Shape::SQUARE;
+```
+
+| Key | Default | Meaning |
+| --- | --- | --- |
+| `size` | `50` | Image size in pixels |
+| `fontSize` | `0.5` | Font size relative to the image size |
+| `transform` | `Transform::NONE` | Case of the initials: `NONE`, `UPPERCASE`, `LOWERCASE` |
+| `prioritizeRealName` | `true` | Take the initials of backend users from the real name, falling back to the username |
+| `imagePath` | `/typo3temp/assets/avatars/` | Directory for generated images |
+| `imageFormat` | `ImageFormat::PNG` | `PNG` or `JPEG` |
+| `shape` | `Shape::CIRCLE` | `CIRCLE` or `SQUARE` |
+| `colorMode`, `fontPath`, `theme` | not set | Override the extension settings of the same name |
+| `random`, `pairs`, `themes`, `backendThemes` | see [`ext_localconf.php`](../ext_localconf.php) | Color lists for the color modes |
+
+### Add a theme
+
+```php
 $GLOBALS['TYPO3_CONF_VARS']['EXTCONF']['typo3_letter_avatar']['configuration']['themes']['customTheme'] = [
-    'foregrounds' => [
-        '#FFFFFF',
-        '#000000',
-        '#333333',
-        '#FFFAFA',
-        '#F5F5F5',
-    ],
-    'backgrounds' => [
-        '#1E90FF',
-        '#32CD32',
-        '#FF4500',
-        '#FFD700',
-        '#8A2BE2',
-    ],
+    'foregrounds' => ['#FFFFFF', '#000000', '#333333', '#FFFAFA', '#F5F5F5'],
+    'backgrounds' => ['#1E90FF', '#32CD32', '#FF4500', '#FFD700', '#8A2BE2'],
 ];
 
-// Set custom theme (overrides extension setting)
+// Overrides the theme extension setting
 $GLOBALS['TYPO3_CONF_VARS']['EXTCONF']['typo3_letter_avatar']['configuration']['theme'] = 'customTheme';
 ```
 
-## Backend Theme Color Mode
+## Backend theme color mode
 
-> [!NOTE]  
-> New in version 2.1. Requires TYPO3 v14 or later.
+With `colorMode = backend_theme`, every avatar in the backend follows the theme the logged-in user picked under User Settings › Backend appearance. New in version 2.1, requires TYPO3 v14.
 
 ![Avatar colors switching with the backend user's theme selection](images/backend-theme.gif)
 
-With color mode **BACKEND_THEME**, all avatars in the backend follow the theme you picked under *Admin Tools → User Settings → Backend appearance*. Switch between `modern`, `fresh` and `classic` and every rendered avatar updates accordingly — keeping the UI visually consistent.
-
-| Theme   | Avatar background |
-|---------|-------------------|
+| Backend theme | Avatar background |
+| --- | --- |
 | `modern` (default) | TYPO3 blue (`#205eb5`) |
-| `fresh`            | Purple (`#5033c7`)     |
-| `classic`          | Orange (`#ff8700`)     |
+| `fresh` | Purple (`#5033c7`) |
+| `classic` | Orange (`#ff8700`) |
 
-## Available Options
-
-See `ext_localconf.php` for complete configuration structure:
-- Color modes and themes (line 44+)
-- Color pairs (line 71+) 
-- Predefined themes (line 107+)
+The mapping from backend theme to palette is the `backendThemes` key. Outside the backend, for example in the ViewHelper, the global [`theme`](#theme) applies instead.

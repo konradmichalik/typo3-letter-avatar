@@ -1,89 +1,60 @@
 # Usage
 
-> **Note:** Examples below apply to TYPO3 v13.4 LTS and v14.x. For v11/v12 compatibility, use the 1.x line of this extension.
+Show letter avatars for backend users, generate them in PHP and render them in Fluid templates.
 
-## Backend Users
+Examples apply to TYPO3 v13.4 LTS and v14. For v11 and v12, use the 1.x line of this extension.
 
-The extension works automatically for backend users after installation. Run setup command to generate avatars for existing users:
+## Give backend users an avatar
 
-```bash
-vendor/bin/typo3 extension:setup --extension=typo3_letter_avatar
-```
+1. Install the extension and set it up:
 
-## Programmatic Usage
+    ```bash
+    vendor/bin/typo3 extension:setup --extension=typo3_letter_avatar
+    ```
 
-Generate avatar images in your code:
+1. Open a backend module that shows user avatars, such as the user list.
 
-```php
-use KonradMichalik\Typo3LetterAvatar\Image\Avatar;
-use KonradMichalik\Typo3LetterAvatar\Enum\ColorMode;
+Every backend user without an uploaded image now shows a letter avatar, built from the real name or, if that is empty, the username. Each avatar is generated the first time it is shown and then reused. Colors and font come from the [configuration](configuration.md).
 
-// Generate avatar entity
-$avatar = Avatar::create(
-    name: 'Konrad Michalik',
-    mode: ColorMode::RANDOM
-);
+![User list with letter avatars](images/user-list.jpg)
 
-// Save avatar image to default path
-$avatar->save();
+## Generate an avatar in PHP
 
-// Get web path of generated image
-$webPath = $avatar->getWebPath();
-```
+1. Create the avatar with `Avatar::create()` and save it:
 
-> **Note:** See available parameters in [`AbstractImageProvider`](../Classes/Image/AbstractImageProvider.php#L18)
+    ```php
+    use KonradMichalik\Typo3LetterAvatar\Enum\ColorMode;
+    use KonradMichalik\Typo3LetterAvatar\Image\Avatar;
 
-## ViewHelper
+    $avatar = Avatar::create(
+        name: 'Jane Doe',
+        mode: ColorMode::RANDOM,
+    );
+    $avatar->save();
 
-Use in Fluid templates for frontend users:
+    $webPath = $avatar->getWebPath();
+    ```
 
-```html
-<html xmlns:letter="http://typo3.org/ns/KonradMichalik/Typo3LetterAvatar/ViewHelpers">
+`$webPath` points to the generated image. `Avatar::create()` takes the same parameters as the [`letter:avatar` ViewHelper](reference.md#letteravatar), with enums instead of strings for `mode`, `imageFormat`, `transform` and `shape`. Unlike the ViewHelper, it does not read the extension configuration: unset parameters use the defaults of [`AbstractImageProvider`](../Classes/Image/AbstractImageProvider.php).
 
-<img src="{letter:avatar(name: 'John Doe')}" alt="Avatar of John Doe" />
-```
+## Show an avatar in a Fluid template
 
-> **Note:** See available arguments in [`AvatarViewHelper`](../Classes/ViewHelpers/AvatarViewHelper.php)
+1. Import the namespace and use the ViewHelper as the image source:
 
-## Console Command
+    ```html
+    <html xmlns:letter="http://typo3.org/ns/KonradMichalik/Typo3LetterAvatar/ViewHelpers">
 
-Clear and regenerate all avatars:
+    <img src="{letter:avatar(name: 'Jane Doe')}" alt="Avatar of Jane Doe" />
+    ```
 
-```bash
-vendor/bin/typo3 avatar:clear
-```
+The ViewHelper generates the image on first use and returns its web path, for example for frontend users. All arguments: [`letter:avatar`](reference.md#letteravatar).
 
-## EventListener
+## Remove generated avatars
 
-Modify avatar configuration per backend user:
+1. Run [`avatar:clear`](reference.md#avatarclear):
 
-```php
-<?php
+    ```bash
+    vendor/bin/typo3 avatar:clear
+    ```
 
-declare(strict_types=1);
-
-namespace Vendor\Package\EventListener;
-
-use KonradMichalik\Typo3LetterAvatar\Enum\ColorMode;
-use KonradMichalik\Typo3LetterAvatar\Event\BackendUserAvatarConfigurationEvent;
-
-class ModifyLetterAvatarEventListener
-{
-    public function __invoke(BackendUserAvatarConfigurationEvent $event): void
-    {
-        $backendUser = $event->getBackendUser();
-        
-        // Example: Custom colors for admin users
-        if ($backendUser['admin'] === 1) {
-            $configuration = $event->getConfiguration();
-            $configuration['mode'] = ColorMode::CUSTOM;
-            $configuration['foregroundColor'] = '#000000';
-            $configuration['backgroundColor'] = '#FFFFFF';
-            
-            $event->setConfiguration($configuration);
-        }
-    }
-}
-```
-
-> **Note:** Remember to [register the event listener](https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ApiOverview/Events/EventDispatcher/Index.html#registering-the-event-listener-via-file-services-yaml).
+Avatars are generated again the next time they are shown.
