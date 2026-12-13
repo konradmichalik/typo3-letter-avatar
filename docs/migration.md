@@ -33,8 +33,8 @@ Then flush all caches in Admin Tools › Maintenance.
 
 The user-facing API is unchanged. All existing extension configuration values, event listeners (`BackendUserAvatarConfigurationEvent`), and ViewHelper usage ([`letter:avatar`](reference.md#letteravatar)) continue to work as in v1.x. No template, TypoScript, or PHP migration is required for projects that use only the documented API.
 
-If your project subclasses or directly references internal classes (under `KonradMichalik\Typo3LetterAvatar\`), review the v2 source. Most internal types remain stable, but TYPO3-imposed v14 API changes may have rippled through.
+If your project subclasses or references internal classes under `KonradMichalik\Typo3LetterAvatar\`, review them against the v2 source: TYPO3 v14 API changes may affect them.
 
 ### Maintenance window for v1.x
 
-The `1.x` branch receives security fixes only. Active maintenance is committed to TYPO3 v13 and v14 with PHP 8.2 to 8.5 (the v2 supported set).
+The `1.x` branch receives security fixes only.

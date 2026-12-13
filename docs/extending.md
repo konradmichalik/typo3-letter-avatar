@@ -4,7 +4,7 @@ Change the avatar configuration per backend user through a PSR-14 event.
 
 ## `BackendUserAvatarConfigurationEvent`
 
-`KonradMichalik\Typo3LetterAvatar\Event\BackendUserAvatarConfigurationEvent` is dispatched before the avatar of a backend user is generated.
+`KonradMichalik\Typo3LetterAvatar\Event\BackendUserAvatarConfigurationEvent` is dispatched each time the avatar of a backend user is resolved, also when the image already exists.
 
 | Method | Returns or does |
 | --- | --- |
@@ -29,14 +29,13 @@ class ModifyLetterAvatarEventListener
     public function __invoke(BackendUserAvatarConfigurationEvent $event): void
     {
         $backendUser = $event->getBackendUser();
-        
-        // Example: Custom colors for admin users
+
         if ($backendUser['admin'] === 1) {
             $configuration = $event->getConfiguration();
             $configuration['mode'] = ColorMode::CUSTOM;
             $configuration['foregroundColor'] = '#000000';
             $configuration['backgroundColor'] = '#FFFFFF';
-            
+
             $event->setConfiguration($configuration);
         }
     }

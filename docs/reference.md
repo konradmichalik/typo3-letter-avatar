@@ -4,7 +4,7 @@ The console command and the Fluid ViewHelper.
 
 ## `avatar:clear`
 
-Deletes all generated letter avatars from the configured [`imagePath`](configuration.md#code-configuration). They are generated again the next time they are shown.
+Deletes every `.png`, `.jpg` and `.jpeg` file directly in the configured [`imagePath`](configuration.md#code-configuration), whether the extension generated it or not, so point `imagePath` at a folder used only for avatars. Avatars are generated again the next time they are shown.
 
 ```bash
 vendor/bin/typo3 avatar:clear [--dry-run]
@@ -12,13 +12,9 @@ vendor/bin/typo3 avatar:clear [--dry-run]
 
 | Option | Default | Meaning |
 | --- | --- | --- |
-| `--dry-run` | off | Count the avatars that would be deleted, delete nothing |
+| `--dry-run` | off | Count the files that would be deleted, delete nothing |
 
-Only `.png`, `.jpg` and `.jpeg` files directly in that directory are deleted. The command refuses to run and fails when the path does not exist or resolves to the public web root.
-
-```bash
-vendor/bin/typo3 avatar:clear --dry-run
-```
+A missing folder is created first. The command refuses to run and fails when `imagePath` resolves to the public web root.
 
 <details>
 <summary>Example output with and without --dry-run</summary>

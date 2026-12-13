@@ -48,7 +48,7 @@ ddev composer cgl fix:php
 # PHPStan
 ddev composer cgl sca
 
-# Rector, as a migration check
+# Rector, applies migrations to the files
 ddev composer cgl migration
 
 # composer-dependency-analyser
@@ -88,7 +88,7 @@ ddev 13 composer install
 ddev all typo3 database:updateschema
 ```
 
-The supported versions come from `composer.json`. Fixtures under `Tests/Acceptance/Fixtures/` are imported on `ddev install <version>`.
+The versions are set in `TYPO3_VERSIONS` in `.ddev/docker-compose.typo3-setup.yaml`. Fixtures under `Tests/Acceptance/Fixtures/` are imported on `ddev install <version>`.
 
 ## Submit a pull request
 

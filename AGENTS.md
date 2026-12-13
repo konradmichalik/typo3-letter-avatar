@@ -13,7 +13,7 @@
 - `Classes/AvatarProvider/` backend avatar provider, `Classes/ViewHelpers/` frontend ViewHelper, `Classes/Command/` `ClearAvatarsCommand`
 - `Classes/Image/` `Avatar` factory, `AbstractImageProvider` and `Driver/` (GD, Imagick, Gmagick)
 - `Classes/Service/` `Colorize`, `BackendThemeResolver`, `Classes/Utility/`, `Classes/Enum/`, `Classes/Event/`
-- `Configuration/` `Services.yaml`, TCA and more
+- `Configuration/` `Services.yaml`
 - `Resources/` fonts, icons, language files, public assets
 - `ext_localconf.php`, `ext_emconf.php`, `ext_conf_template.txt` extension manifests and default configuration
 - `Tests/Unit/` PHPUnit tests, mirror `Classes/`
@@ -24,12 +24,12 @@
 
 ## Architecture
 
-- Entry points (`LetterAvatarProvider`, `AvatarViewHelper`, `ClearAvatarsCommand`) collect config via `ConfigurationUtility` and dispatch the PSR-14 `BackendUserAvatarConfigurationEvent`, so listeners can override config per user.
+- Entry points (`LetterAvatarProvider`, `AvatarViewHelper`, `ClearAvatarsCommand`) collect config via `ConfigurationUtility`. Only `LetterAvatarProvider` dispatches the PSR-14 `BackendUserAvatarConfigurationEvent`, so listeners can override config per backend user.
 - `Image\Avatar::create()` is a static factory. It picks the driver from `$GLOBALS['TYPO3_CONF_VARS']['GFX']['processor']` or an explicit override and falls back to GD if the PHP extension is missing.
 - All drivers extend `AbstractImageProvider`, which holds the shared config and computes a deterministic SHA-256 filename in `configToHash()`. A new config field must be added to `configToHash()`, otherwise cache keys collide and stale images are served.
-- `Service\Colorize` colors by the `ColorMode` enum (`RANDOM`, `STRINGIFY`, `PAIRS`, `THEME`, `CUSTOM`), with palettes from `ext_localconf.php` merged with extension settings.
+- `Service\Colorize` colors by the `ColorMode` enum (`RANDOM`, `STRINGIFY`, `PAIRS`, `THEME`, `BACKEND_THEME`, `CUSTOM`), with palettes from `ext_localconf.php` merged with extension settings.
 - Images are written to `imagePath` (default `/typo3temp/assets/avatars/`) and only re-rendered when the hashed file is missing.
-- Configuration priority, highest first: event listener override, per-call argument or ViewHelper attribute, extension settings (`ext_conf_template.txt`), defaults in `$GLOBALS['TYPO3_CONF_VARS']['EXTCONF'][Configuration::EXT_KEY]['configuration']`.
+- Configuration priority, highest first: event listener override, per-call argument or ViewHelper attribute, `$GLOBALS['TYPO3_CONF_VARS']['EXTCONF'][Configuration::EXT_KEY]['configuration']`, extension settings (`ext_conf_template.txt`).
 - Always read config through `ConfigurationUtility::get($key, $enumClass?)`, never from the globals directly.
 - Enums under `Classes/Enum/` implement `EnumInterface`. `ConfigurationUtility::get()` converts stored scalars to enum cases when given an enum class.
 

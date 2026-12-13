@@ -2,8 +2,6 @@
 
 Every setting of the extension: three extension settings in the backend, everything else in PHP.
 
-Examples apply to TYPO3 v13.4 LTS and v14. For v11 and v12, use the 1.x line of this extension.
-
 | Setting | Where | Default |
 | --- | --- | --- |
 | [`colorMode`](#colormode) | Extension configuration | `stringify` |
@@ -24,7 +22,7 @@ How the avatar colors are chosen.
 | `theme` | Picked from the [`theme`](#theme) |
 | `backend_theme` | Follow the backend theme of the logged-in user, TYPO3 v14 and later. See [Backend theme color mode](#backend-theme-color-mode) |
 | `pairs` | Picked at random from predefined foreground and background pairs |
-| `custom` | Fixed colors from `foregroundColor` and `backgroundColor`. Only in code, the ViewHelper or an [event listener](extending.md) |
+| `custom` | Fixed colors from `foregroundColor` and `backgroundColor`. Only with `Avatar::create()`, the ViewHelper or an [event listener](extending.md); as a global setting it breaks backend avatars, because the colors are no configuration keys |
 
 ## `theme`
 
@@ -66,7 +64,6 @@ $GLOBALS['TYPO3_CONF_VARS']['EXTCONF']['typo3_letter_avatar']['configuration']['
     'backgrounds' => ['#1E90FF', '#32CD32', '#FF4500', '#FFD700', '#8A2BE2'],
 ];
 
-// Overrides the theme extension setting
 $GLOBALS['TYPO3_CONF_VARS']['EXTCONF']['typo3_letter_avatar']['configuration']['theme'] = 'customTheme';
 ```
 
@@ -82,4 +79,4 @@ With `colorMode = backend_theme`, every avatar in the backend follows the theme 
 | `fresh` | Purple (`#5033c7`) |
 | `classic` | Orange (`#ff8700`) |
 
-The mapping from backend theme to palette is the `backendThemes` key. Outside the backend, for example in the ViewHelper, the global [`theme`](#theme) applies instead.
+The mapping from backend theme to palette is the `backendThemes` key. Only backend user avatars follow the backend theme; the ViewHelper always uses the global [`theme`](#theme). On TYPO3 v13 every backend avatar falls back to the `modern` palette.

@@ -2,8 +2,6 @@
 
 Show letter avatars for backend users, generate them in PHP and render them in Fluid templates.
 
-Examples apply to TYPO3 v13.4 LTS and v14. For v11 and v12, use the 1.x line of this extension.
-
 ## Give backend users an avatar
 
 1. Install the extension and set it up:
@@ -14,7 +12,7 @@ Examples apply to TYPO3 v13.4 LTS and v14. For v11 and v12, use the 1.x line of 
 
 1. Open a backend module that shows user avatars, such as the user list.
 
-Every backend user without an uploaded image now shows a letter avatar, built from the real name or, if that is empty, the username. Each avatar is generated the first time it is shown and then reused. Colors and font come from the [configuration](configuration.md).
+Every backend user without an uploaded image now shows a letter avatar, built by default from the real name or, if that is empty, the username. Each avatar is generated the first time it is shown and then reused. Colors and font come from the [configuration](configuration.md).
 
 ![User list with letter avatars](images/user-list.jpg)
 
@@ -35,7 +33,7 @@ Every backend user without an uploaded image now shows a letter avatar, built fr
     $webPath = $avatar->getWebPath();
     ```
 
-`$webPath` points to the generated image. `Avatar::create()` takes the same parameters as the [`letter:avatar` ViewHelper](reference.md#letteravatar), with enums instead of strings for `mode`, `imageFormat`, `transform` and `shape`. Unlike the ViewHelper, it does not read the extension configuration: unset parameters use the defaults of [`AbstractImageProvider`](../Classes/Image/AbstractImageProvider.php).
+`$webPath` points to the generated image. `Avatar::create()` takes the parameters of the [`letter:avatar` ViewHelper](reference.md#letteravatar), with enums instead of strings for `mode`, `imageFormat`, `transform` and `shape`. It reads only `imagePath` and the color lists from the configuration; other unset parameters use the defaults of [`AbstractImageProvider`](../Classes/Image/AbstractImageProvider.php): `size` 100 and `mode` `CUSTOM`, so always pass `mode` or both colors.
 
 ## Show an avatar in a Fluid template
 

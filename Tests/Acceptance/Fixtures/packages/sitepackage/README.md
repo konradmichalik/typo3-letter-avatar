@@ -1,4 +1,5 @@
-#ddev-generated
+<!-- #ddev-generated -->
+
 # Sitepackage
 
 This is a demo sitepackage for testing purposes.

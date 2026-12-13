@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Support for PHP 8.5
 - Demo backend user fixtures for DDEV setup (auto-imported via `ddev install`)
 - Extended unit test coverage with edge-case tests (apostrophes, unicode, long names, umlauts, two-char first names) matching demo backend user fixtures
-- `Documentation/Migration-v1-v2.md` migration guide
+- `docs/migration.md` migration guide
 - Compatibility matrix in `README.md`
 
 ### Changed
