@@ -33,7 +33,7 @@ Every backend user without an uploaded image now shows a letter avatar, built by
     $webPath = $avatar->getWebPath();
     ```
 
-`$webPath` points to the generated image. `Avatar::create()` takes the parameters of the [`letter:avatar` ViewHelper](reference.md#letteravatar), with enums instead of strings for `mode`, `imageFormat`, `transform` and `shape`. It reads only `imagePath` and the color lists from the configuration; other unset parameters use the defaults of [`AbstractImageProvider`](../Classes/Image/AbstractImageProvider.php): `size` 100 and `mode` `CUSTOM`, so always pass `mode` or both colors.
+`$webPath` points to the generated image. `Avatar::create()` takes the parameters of the [`letter:avatar` ViewHelper](reference.md#letteravatar), with enums instead of strings for `mode`, `imageFormat`, `transform` and `shape`. It reads only `imagePath` and the color lists from the configuration; other unset parameters use the defaults of [`AbstractImageProvider`](../Classes/Image/AbstractImageProvider.php): `size` 100 and `mode` `CUSTOM`, so pass a `mode` other than `CUSTOM`, or both colors.
 
 ## Show an avatar in a Fluid template
 

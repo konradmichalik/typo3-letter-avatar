@@ -79,4 +79,4 @@ With `colorMode = backend_theme`, every avatar in the backend follows the theme 
 | `fresh` | Purple (`#5033c7`) |
 | `classic` | Orange (`#ff8700`) |
 
-The mapping from backend theme to palette is the `backendThemes` key. Only backend user avatars follow the backend theme; the ViewHelper always uses the global [`theme`](#theme). On TYPO3 v13 every backend avatar falls back to the `modern` palette.
+The mapping from backend theme to palette is the `backendThemes` key. Only backend user avatars follow the backend theme; the ViewHelper uses its own `theme` argument and falls back to the global [`theme`](#theme). On TYPO3 v13 every backend avatar falls back to the `modern` palette.

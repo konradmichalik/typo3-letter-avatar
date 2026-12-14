@@ -39,7 +39,7 @@ Generates an avatar image on first use and returns its web path. Namespace: `htt
 <img src="{letter:avatar(name: 'Jane Doe', shape: 'square', size: 80)}" alt="Avatar of Jane Doe" />
 ```
 
-`name` or `initials` is required. Every other argument falls back to the [configuration](configuration.md); `foregroundColor` and `backgroundColor` only apply with `mode: 'custom'`.
+`name` or `initials` is required. Every other argument falls back to the [configuration](configuration.md); `foregroundColor` and `backgroundColor` are not read from the configuration and only apply with `mode: 'custom'`, which requires both.
 
 | Argument | Type | Values |
 | --- | --- | --- |
