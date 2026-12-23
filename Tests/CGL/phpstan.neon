@@ -1,5 +1,11 @@
 includes:
 	- %rootDir%/../../konradmichalik/phpstan-typo3-preset/phpstan.neon.dist
+	- %rootDir%/../../phpstan/phpstan-phpunit/extension.neon
+	- %rootDir%/../../phpstan/phpstan-phpunit/rules.neon
+	- %rootDir%/../../shipmonk/dead-code-detector/rules.neon
+	- %rootDir%/../../konradmichalik/phpstan-typo3-dead-code/rules.neon
+	# ttt comes from the root project, its rule flags direct changes of global state in tests
+	- ../../vendor/konradmichalik/ttt/extension.neon
 	- phpstan-baseline.neon
 
 parameters:
@@ -12,6 +18,66 @@ parameters:
 		- ../../Classes
 		- ../../Configuration
 		- ../../Resources
+		- ../../Tests/Unit
+		- ../../ext_localconf.php
 
 	excludePaths:
+		- ../../Resources/Private/Libs (?)
 		- ../../.Build (?)
+
+	# Members used only by tests count as dead code.
+	shipmonkDeadCode:
+		usageExcluders:
+			tests:
+				enabled: true
+				devPaths:
+					- %currentWorkingDirectory%/../../Tests
+
+	# Project-specific rule exceptions go below this line, each with a comment explaining why.
+	ignoreErrors:
+		# The preset is written for production code. Tests assert on known types, use reflection and pass invalid input on purpose.
+		-
+			identifier: staticMethod.alreadyNarrowedType
+			paths:
+				- ../../Tests/Unit/Enum/EnumTest.php
+		-
+			identifier: function.alreadyNarrowedType
+			paths:
+				- ../../Tests/Unit/Image/AbstractImageProviderTest.php
+		-
+			identifier: property.notFound
+			paths:
+				- ../../Tests/Unit/Image/AvatarTest.php
+		-
+			identifier: method.notFound
+			paths:
+				- ../../Tests/Unit/Image/Rendering/AbstractRenderingTestCase.php
+				- ../../Tests/Unit/Image/Rendering/GmagickRenderingTest.php
+		-
+			identifier: ergebnis.finalInAbstractClass
+			paths:
+				- ../../Tests/Unit/Image/Rendering/AbstractRenderingTestCase.php
+		-
+			identifier: argument.type
+			paths:
+				- ../../Tests/Unit/Image/Rendering/AbstractRenderingTestCase.php
+		-
+			identifier: cast.useless
+			paths:
+				- ../../Tests/Unit/Image/Rendering/ImagickRenderingTest.php
+		-
+			identifier: nullCoalesce.offset
+			paths:
+				- ../../Tests/Unit/Image/Rendering/ImagickRenderingTest.php
+		-
+			identifier: typePerfect.noMixedMethodCaller
+			paths:
+				- ../../Tests/Unit/ViewHelpers/AvatarViewHelperTest.php
+		# These tests set values only known at runtime or change them mid-test. A class-level ttt attribute restores them.
+		-
+			identifier: ttt.directGlobalState
+			paths:
+				- ../../Tests/Unit/Image/AbstractImageProviderTest.php
+				- ../../Tests/Unit/Image/Driver/GdSaveFormatTest.php
+				- ../../Tests/Unit/Utility/ConfigurationUtilityTest.php
+				- ../../Tests/Unit/ViewHelpers/AvatarViewHelperRenderTest.php

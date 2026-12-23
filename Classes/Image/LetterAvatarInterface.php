@@ -23,6 +23,7 @@ use KonradMichalik\Typo3LetterAvatar\Enum\ImageFormat;
  */
 interface LetterAvatarInterface
 {
+    /** @api */
     public function generate(): mixed;
 
     public function save(?string $path = null, ?ImageFormat $format = null, int $quality = 90): string;

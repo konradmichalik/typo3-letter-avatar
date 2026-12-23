@@ -77,7 +77,7 @@ CI runs the shared `tests-typo3` workflow on TYPO3 13.4 and 14.3, PHP 8.2 to 8.5
 
 - PHP 8.2 syntax (readonly classes, enums, constructor property promotion) and `declare(strict_types=1);` in every PHP file
 - PHP CS Fixer with `konradmichalik/php-cs-fixer-preset`, config in `Tests/CGL/.php-cs-fixer.php`. The fixer generates the license header
-- PHPStan level 8 with baseline, config in `Tests/CGL/phpstan.neon`
+- PHPStan level 8 with baseline, config in `Tests/CGL/phpstan.neon`. It includes dead code detection (members only tests call count as dead, mark public API with `@api`) and the ttt rule against setting global state by hand. Exceptions go into `ignoreErrors` there, scoped and with a comment
 - Rector config in `Tests/CGL/rector.php`
 - PHP support must stay aligned between `composer.json` `require.php` and `config.platform.php` (`8.2`, the lowest supported version)
 
