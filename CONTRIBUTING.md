@@ -55,8 +55,6 @@ ddev composer cgl migration
 ddev composer cgl analyze
 ```
 
-`composer-require-checker` runs in CI only.
-
 ## Run tests
 
 ```bash
