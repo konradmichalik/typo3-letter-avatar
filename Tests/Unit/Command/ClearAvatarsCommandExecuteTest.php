@@ -73,10 +73,9 @@ final class ClearAvatarsCommandExecuteTest extends TestCase
     }
 
     #[Test]
+    #[WithTypo3ConfVars(['EXTCONF' => [Configuration::EXT_KEY => ['configuration' => ['imagePath' => '']]]])]
     public function executeRefusesWhenImagePathResolvesToSiteRoot(): void
     {
-        $GLOBALS['TYPO3_CONF_VARS']['EXTCONF'][Configuration::EXT_KEY]['configuration']['imagePath'] = '';
-
         $tester = new CommandTester(new ClearAvatarsCommand());
         $exitCode = $tester->execute([]);
 

@@ -67,10 +67,9 @@ final class PathUtilityTest extends TestCase
     }
 
     #[Test]
+    #[WithTypo3ConfVars(['EXTCONF' => [Configuration::EXT_KEY => ['configuration' => ['imagePath' => '/.Build/var/tests/pathutil']]]])]
     public function getImageFolderAppendsTrailingSlashWhenMissing(): void
     {
-        $GLOBALS['TYPO3_CONF_VARS']['EXTCONF'][Configuration::EXT_KEY]['configuration']['imagePath'] = rtrim(self::IMAGE_PATH, '/');
-
         self::assertStringEndsWith('/', PathUtility::getImageFolder());
     }
 
@@ -93,10 +92,9 @@ final class PathUtilityTest extends TestCase
     }
 
     #[Test]
+    #[WithTypo3ConfVars(['EXTCONF' => [Configuration::EXT_KEY => ['configuration' => ['imagePath' => '/.Build/var/tests/pathutil']]]])]
     public function getWebPathAppendsTrailingSlashToImagePathWhenMissing(): void
     {
-        $GLOBALS['TYPO3_CONF_VARS']['EXTCONF'][Configuration::EXT_KEY]['configuration']['imagePath'] = rtrim(self::IMAGE_PATH, '/');
-
         $webPath = PathUtility::getWebPath('avatar.png');
 
         self::assertStringEndsWith('/avatar.png', $webPath);

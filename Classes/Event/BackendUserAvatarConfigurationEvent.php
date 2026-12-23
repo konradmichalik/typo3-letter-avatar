@@ -21,6 +21,7 @@ namespace KonradMichalik\Typo3LetterAvatar\Event;
  */
 class BackendUserAvatarConfigurationEvent
 {
+    /** @api */
     final public const NAME = 'typo3_letter_avatar.backend_user.modify_avatar_provider';
 
     public function __construct(

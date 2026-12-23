@@ -62,10 +62,9 @@ final class ConfigurationUtilityTest extends TestCase
     }
 
     #[Test]
+    #[WithTypo3ConfVars(['EXTCONF' => [Configuration::EXT_KEY => ['configuration' => ['colorMode' => 'not-a-mode']]]])]
     public function getReturnsNullForInvalidEnumValue(): void
     {
-        $GLOBALS['TYPO3_CONF_VARS']['EXTCONF'][Configuration::EXT_KEY]['configuration']['colorMode'] = 'not-a-mode';
-
         self::assertNull(ConfigurationUtility::get('colorMode', ColorMode::class));
     }
 
