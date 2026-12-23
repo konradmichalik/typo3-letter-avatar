@@ -5,7 +5,7 @@
 `typo3_letter_avatar` is a TYPO3 extension that generates colorful backend user avatars from name initials. It also provides a Fluid ViewHelper for frontend avatar rendering.
 
 - Package: `konradmichalik/typo3-letter-avatar`, namespace `KonradMichalik\Typo3LetterAvatar` (PSR-4, `Classes/`)
-- v2.x: TYPO3 13.4 and 14.x, PHP 8.2 to 8.5, Symfony Console `^7.0 || ^8.0`, Fluid `^4.2 || ^5.0`
+- v2.x: TYPO3 13.4 and 14.x, PHP 8.2 to 8.6, Symfony Console `^7.0 || ^8.0`, Fluid `^4.2 || ^5.0`
 - The legacy v1.x line (TYPO3 11.5, 12.4, 13.4, PHP 8.1 to 8.4) is described in `docs/migration.md`
 
 ## Structure
@@ -71,7 +71,7 @@ ddev composer test -- --filter ConfigurationTest     # single class or method
 ddev composer test -- Tests/Unit/Utility/StringUtilityTest.php
 ```
 
-CI runs the shared `tests-typo3` workflow on TYPO3 13.4 and 14.3, PHP 8.2 to 8.5, with `highest` and `lowest` dependencies.
+CI runs the shared `tests-typo3` workflow on TYPO3 13.4 and 14.3, PHP 8.2 to 8.6, with `highest` and `lowest` dependencies.
 
 ## Code style and static analysis
 
