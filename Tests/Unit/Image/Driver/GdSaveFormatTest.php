@@ -42,7 +42,7 @@ use function extension_loaded;
 #[WithEnvironment(projectPath: 'self', temporaryProjectPath: false)]
 final class GdSaveFormatTest extends TestCase
 {
-    private const IMAGE_PATH = '/.Build/var/tests/save-format/';
+    private const string IMAGE_PATH = '/.Build/var/tests/save-format/';
 
     // Infection runs tests in parallel processes; a shared directory lets them delete each other's files
     private string $imagePath;

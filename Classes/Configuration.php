@@ -21,5 +21,5 @@ namespace KonradMichalik\Typo3LetterAvatar;
  */
 class Configuration
 {
-    final public const EXT_KEY = 'typo3_letter_avatar';
+    final public const string EXT_KEY = 'typo3_letter_avatar';
 }

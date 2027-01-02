@@ -2,6 +2,12 @@
 
 Upgrade from one major version to the next.
 
+## v2 to v3
+
+### Dropped support
+
+- **PHP 8.2**: upgrade your PHP runtime to 8.3 or later, or stay on `konradmichalik/typo3-letter-avatar:^2.0`
+
 ## v1 to v2
 
 ### Dropped support

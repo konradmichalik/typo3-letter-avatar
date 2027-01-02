@@ -39,7 +39,7 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 #[WithEnvironment(composerMode: false)]
 final class ClearAvatarsCommandExecuteTest extends TestCase
 {
-    private const IMAGE_PATH = '/.Build/var/tests/clear-avatars/';
+    private const string IMAGE_PATH = '/.Build/var/tests/clear-avatars/';
 
     #[Test]
     public function dryRunCountsAvatarsWithoutDeletingThem(): void

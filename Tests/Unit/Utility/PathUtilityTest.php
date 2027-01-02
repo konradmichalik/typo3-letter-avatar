@@ -37,7 +37,7 @@ use function defined;
 #[WithEnvironment(composerMode: false)]
 final class PathUtilityTest extends TestCase
 {
-    private const IMAGE_PATH = '/.Build/var/tests/pathutil/';
+    private const string IMAGE_PATH = '/.Build/var/tests/pathutil/';
 
     protected function setUp(): void
     {
