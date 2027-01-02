@@ -2,13 +2,19 @@
 
 Upgrade from one major version to the next.
 
+## v2 to v3
+
+### Dropped support
+
+- **PHP 8.2**: upgrade your PHP runtime to 8.3 or later, or stay on `konradmichalik/typo3-letter-avatar:^2.0`
+
 ## v1 to v2
 
 ### Dropped support
 
 - **TYPO3 v11.5**: upgrade your TYPO3 instance to v13 LTS (recommended) or v14, or stay on `konradmichalik/typo3-letter-avatar:^1.0`
 - **TYPO3 v12.4**: same upgrade path
-- **PHP 8.1 and 8.2**: upgrade your PHP runtime to 8.3 or later
+- **PHP 8.1**: upgrade your PHP runtime to 8.2 or later
 - **Symfony Console v5 / v6**: typically transparent; no action required if you don't directly depend on these
 - **Fluid v2.7**: only relevant if you've embedded letter-avatar's Fluid templates outside TYPO3
 

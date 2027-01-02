@@ -39,7 +39,8 @@ This TYPO3 extension generates colorful backend user avatars using name initials
 
 | Version | TYPO3                        | PHP                     | Status                      |
 |---------|------------------------------|-------------------------|-----------------------------|
-| 2.x     | 13.4 LTS, 14.x               | 8.3, 8.4, 8.5, 8.6      | active                      |
+| 3.x     | 13.4 LTS, 14.x               | 8.3, 8.4, 8.5, 8.6      | active                      |
+| 2.x     | 13.4 LTS, 14.x               | 8.2, 8.3, 8.4, 8.5, 8.6 | maintenance (security only) |
 | 1.x     | 11.5 LTS, 12.4 LTS, 13.4 LTS | 8.1, 8.2, 8.3, 8.4      | maintenance (security only) |
 
 ### Composer
