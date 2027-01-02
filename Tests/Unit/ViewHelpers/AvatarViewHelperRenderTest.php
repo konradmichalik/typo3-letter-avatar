@@ -63,7 +63,7 @@ use function extension_loaded;
 ])]
 final class AvatarViewHelperRenderTest extends TestCase
 {
-    private const IMAGE_PATH = '/.Build/var/tests/avatars/';
+    private const string IMAGE_PATH = '/.Build/var/tests/avatars/';
 
     // Infection runs tests in parallel processes; a shared directory lets them delete each other's files
     private string $imagePath;

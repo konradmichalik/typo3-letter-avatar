@@ -34,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Support for Symfony Console v6
 - Support for Fluid v2
 - Support for PHP 8.1
+- Support for PHP 8.2 (end of life since 2026-12-31)
 
 ## [1.0.2] - 2026-04-29
 
